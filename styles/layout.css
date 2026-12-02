@@ -1,0 +1,300 @@
+/**
+ * Laser Lab: layout.
+ *
+ * The header, the three columns of the lab (chambers, bench, and console), the chamber list,
+ * and the footer. On narrow screens the chambers become a scrolling strip above the board.
+ */
+
+/* ========== HEADER ========== */
+.masthead {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: min(1320px, 100% - 32px);
+  margin: 0 auto;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.brand img {
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgb(255 122 92 / 25%);
+}
+
+.brand__name {
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.brand__name span {
+  font-weight: 300;
+}
+
+.masthead__stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.masthead__stars svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.masthead__actions {
+  display: flex;
+  gap: 8px;
+}
+
+#sound-button[aria-pressed="true"] {
+  border-color: var(--laser);
+  color: var(--laser);
+}
+
+/* ========== LAB COLUMNS ========== */
+.lab {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 230px minmax(0, 1fr) 290px;
+  align-items: start;
+  gap: 32px;
+  width: min(1320px, 100% - 32px);
+  margin: 0 auto;
+  padding: 28px 0 40px;
+}
+
+/* ========== CHAMBERS ========== */
+.chambers {
+  position: sticky;
+  top: 20px;
+}
+
+.chambers__heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.chambers__heading h2 {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.progress {
+  height: 4px;
+  margin: 10px 0 18px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--laser), var(--gold));
+  transition: width 0.5s ease;
+}
+
+.chapter + .chapter {
+  margin-top: 18px;
+}
+
+.chapter__title {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: var(--text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.chapter__title span {
+  color: var(--subtle);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 400;
+}
+
+.chapter__tiles {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.tile {
+  position: relative;
+  display: grid;
+  aspect-ratio: 1;
+  place-items: center;
+  align-content: center;
+  gap: 2px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.tile:hover:not(:disabled) {
+  border-color: var(--laser);
+}
+
+.tile[aria-current="step"] {
+  border-color: var(--laser);
+  background: var(--laser-soft);
+  color: var(--laser);
+}
+
+.tile:disabled {
+  color: var(--subtle);
+  cursor: not-allowed;
+}
+
+.tile__stars {
+  display: flex;
+  gap: 1px;
+  color: var(--gold);
+}
+
+.tile__stars svg {
+  width: 7px;
+  height: 7px;
+  fill: currentColor;
+}
+
+.tile__stars .is-empty {
+  fill: none;
+  color: var(--line-strong);
+}
+
+.tile > svg {
+  width: 11px;
+  height: 11px;
+  opacity: 0.6;
+}
+
+/* ========== FOOTER ========== */
+.footer {
+  padding: 20px 16px 28px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+.footer__credit {
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.footer__credit:hover {
+  color: var(--laser);
+}
+
+.footer__credit svg {
+  width: 14px;
+  height: 14px;
+  vertical-align: -2px;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 1180px) {
+  .lab {
+    grid-template-columns: minmax(0, 1fr) 280px;
+  }
+
+  .chambers {
+    position: static;
+    grid-column: 1 / -1;
+  }
+
+  /* Reserves the strip's height so the board does not jump when the list is drawn */
+  .chambers__list {
+    display: flex;
+    min-height: 80px;
+    gap: 18px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    scrollbar-width: thin;
+  }
+
+  .chapter + .chapter {
+    margin-top: 0;
+  }
+
+  .chapter__tiles {
+    grid-template-columns: repeat(5, 46px);
+  }
+}
+
+@media (max-width: 860px) {
+  .lab {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    padding-top: 18px;
+  }
+}
+
+@media (max-width: 560px) {
+  .masthead {
+    gap: 10px;
+    padding: 14px 0;
+  }
+
+  .brand__name {
+    font-size: 1rem;
+  }
+
+  /* Icon only, but the labels stay for screen readers */
+  .masthead .chip span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .masthead .chip {
+    width: 36px;
+    padding: 0;
+  }
+
+  .chapter__tiles {
+    grid-template-columns: repeat(5, 42px);
+  }
+
+  .chambers__list {
+    min-height: 76px;
+  }
+}

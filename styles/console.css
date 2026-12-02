@@ -1,0 +1,220 @@
+/**
+ * Laser Lab: console.
+ *
+ * The briefing, stars and stats, the fire, undo, and restart controls, the status line, and the
+ * hints beside the board.
+ */
+
+/* ========== CONSOLE ========== */
+.console {
+  display: grid;
+  gap: 20px;
+  padding-top: 6px;
+}
+
+/* ========== BRIEFING ========== */
+.briefing h3 {
+  margin-top: 6px;
+  font-size: 1.125rem;
+}
+
+.briefing__pieces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+  list-style: none;
+}
+
+.briefing__pieces li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+/* ========== SCORE ========== */
+.score__stars {
+  display: flex;
+  gap: 6px;
+  color: var(--gold);
+}
+
+.score__stars svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+.score__stars .is-empty {
+  fill: none;
+  color: var(--line-strong);
+}
+
+.score__target {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.score__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.score__stats div {
+  padding: 12px 0;
+}
+
+.score__stats div + div {
+  padding-left: 14px;
+  border-left: 1px solid var(--line);
+}
+
+.score__stats dt {
+  color: var(--subtle);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.score__stats dd {
+  font-family: var(--font-mono);
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+/* ========== CONTROLS ========== */
+.controls {
+  display: grid;
+  gap: 10px;
+}
+
+.controls__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.button--fire {
+  min-height: 54px;
+  border-color: transparent;
+  background: linear-gradient(180deg, #ff8b6f, #f0633f);
+  box-shadow:
+    0 10px 30px rgb(255 122 92 / 28%),
+    inset 0 1px rgb(255 255 255 / 25%);
+  color: #1a0f0b;
+  font-size: 1rem;
+}
+
+.button--fire:hover:not(:disabled) {
+  border-color: transparent;
+  background: linear-gradient(180deg, #ff9a81, #f5704d);
+}
+
+.button--fire svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.controls kbd {
+  margin-left: auto;
+}
+
+.button--fire kbd {
+  margin-left: 6px;
+}
+
+/* ========== STATUS ========== */
+.status {
+  min-height: 3em;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.status.is-success {
+  color: var(--receiver);
+}
+
+.status.is-miss {
+  color: #ffb39f;
+}
+
+/* ========== HINTS ========== */
+.hint {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+}
+
+.hint summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  color: var(--gold);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.hint summary::-webkit-details-marker {
+  display: none;
+}
+
+.hint summary::after {
+  content: "+";
+  margin-left: auto;
+  color: var(--muted);
+}
+
+.hint[open] summary::after {
+  content: "−";
+}
+
+.hint p {
+  padding: 0 14px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.hint .button {
+  width: calc(100% - 28px);
+  margin: 12px 14px 14px;
+}
+
+.console__note {
+  color: var(--subtle);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 1180px) and (min-width: 861px) {
+  .console {
+    position: sticky;
+    top: 20px;
+  }
+}
+
+@media (max-width: 860px) {
+  .console {
+    padding-top: 0;
+  }
+
+  /* On phones the fire button and the result come first, the briefing after */
+  .briefing {
+    order: 4;
+  }
+}

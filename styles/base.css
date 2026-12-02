@@ -1,0 +1,221 @@
+/**
+ * Laser Lab: base styles.
+ *
+ * Reset, the page background, buttons, focus rings, and small shared helpers.
+ */
+
+/* ========== RESET ========== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+}
+
+/* ========== PAGE ========== */
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+  flex-direction: column;
+  background:
+    radial-gradient(
+      ellipse 60% 45% at 50% 20%,
+      var(--bg-glow),
+      transparent 70%
+    ),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* ========== FOCUS ========== */
+:focus-visible {
+  outline: 2px solid var(--laser);
+  outline-offset: 3px;
+}
+
+/* ========== BUTTONS ========== */
+.button,
+.chip,
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-raised);
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.1s ease;
+}
+
+.button {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius-small);
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.button:hover:not(:disabled),
+.chip:hover,
+.icon-button:hover {
+  border-color: var(--laser);
+}
+
+.button:active:not(:disabled),
+.chip:active,
+.icon-button:active {
+  transform: translateY(1px);
+}
+
+.button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.button--primary {
+  border-color: transparent;
+  background: var(--laser);
+  color: #1a0f0b;
+}
+
+.button--primary:hover:not(:disabled) {
+  border-color: transparent;
+  background: #ff9479;
+}
+
+.button--small {
+  min-height: 36px;
+  font-size: 0.8125rem;
+}
+
+.chip {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+}
+
+.chip svg,
+.button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.icon-button {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+
+kbd {
+  display: inline-grid;
+  min-width: 1.6em;
+  place-items: center;
+  padding: 1px 5px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  opacity: 0.65;
+}
+
+/* ========== HELPERS ========== */
+.eyebrow {
+  color: var(--laser);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 20;
+  padding: 10px 14px;
+  border-radius: var(--radius-small);
+  background: var(--laser);
+  color: #1a0f0b;
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.no-js {
+  padding: 24px;
+  text-align: center;
+}
+
+/* ========== REDUCED MOTION ========== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

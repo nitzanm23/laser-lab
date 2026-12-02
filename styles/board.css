@@ -1,0 +1,637 @@
+/**
+ * Laser Lab: the bench and the board.
+ *
+ * The chamber header, the instrument frame with its coordinates and legend, every board piece
+ * (emitter, receiver, walls, mirrors, fixed mirrors, splitters), the beam with its sparks and
+ * flashes, and the result card shown over a solved board.
+ */
+
+/* ========== BENCH HEADER ========== */
+.bench {
+  min-width: 0;
+  outline: none;
+}
+
+.bench__header h2 {
+  margin-top: 6px;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.bench__lesson {
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+/* ========== INSTRUMENT ========== */
+.instrument {
+  position: relative;
+  max-width: 640px;
+  margin-top: 22px;
+  padding: 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: linear-gradient(145deg, #20262a, #171c1f);
+  box-shadow:
+    var(--shadow),
+    inset 0 1px rgb(255 255 255 / 4%);
+}
+
+.instrument__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2px 14px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.instrument__bar i {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--laser);
+  box-shadow: 0 0 8px var(--laser);
+}
+
+.instrument__state {
+  padding: 2px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+}
+
+.instrument__state[data-state="won"] {
+  border-color: var(--receiver);
+  color: var(--receiver);
+}
+
+.instrument__state[data-state="tracing"] {
+  border-color: var(--laser);
+  color: var(--laser);
+}
+
+/* ========== COORDINATES ========== */
+.optics {
+  position: relative;
+  padding: 20px 0 0 20px;
+}
+
+.optics__columns,
+.optics__rows {
+  position: absolute;
+  display: grid;
+  color: var(--subtle);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  text-align: center;
+}
+
+.optics__columns {
+  top: 0;
+  right: 0;
+  left: 20px;
+  grid-template-columns: repeat(var(--size, 8), 1fr);
+}
+
+.optics__rows {
+  top: 20px;
+  bottom: 0;
+  left: 0;
+  width: 20px;
+  grid-template-rows: repeat(var(--size, 8), 1fr);
+  align-items: center;
+}
+
+/* ========== BOARD ========== */
+.board {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background:
+    radial-gradient(circle, rgb(255 255 255 / 7%) 1px, transparent 1.5px) 0 0 /
+      calc(100% / var(--size, 8)) calc(100% / var(--size, 8)),
+    #12171a;
+  isolation: isolate;
+}
+
+.cells {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  grid-template-columns: repeat(var(--size), 1fr);
+  grid-template-rows: repeat(var(--size), 1fr);
+}
+
+.cell {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-right: 1px solid rgb(255 255 255 / 4%);
+  border-bottom: 1px solid rgb(255 255 255 / 4%);
+  background: transparent;
+}
+
+/* ========== EMITTER ========== */
+.emitter {
+  display: grid;
+  place-items: center;
+}
+
+.emitter__body {
+  position: relative;
+  display: grid;
+  width: 62%;
+  height: 44%;
+  place-items: center;
+  border: 1px solid #d0785d;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #5a362c, #3b2520);
+  box-shadow: 0 0 18px rgb(255 122 92 / 25%);
+  transform: rotate(var(--emitter-angle, 0deg));
+}
+
+.emitter__body::after {
+  content: "";
+  position: absolute;
+  top: 25%;
+  right: -5px;
+  bottom: 25%;
+  width: 5px;
+  border-radius: 1px;
+  background: var(--laser-core);
+  box-shadow: 0 0 12px var(--laser);
+}
+
+.emitter__body span {
+  width: 30%;
+  height: 30%;
+  border-radius: 2px;
+  background: var(--laser);
+  box-shadow: 0 0 8px var(--laser);
+  animation: emitter-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes emitter-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* ========== RECEIVER ========== */
+.receiver {
+  display: grid;
+  place-items: center;
+}
+
+.receiver__ring {
+  display: grid;
+  width: 62%;
+  height: 62%;
+  place-items: center;
+  border: 2px solid #8fb2ab;
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px rgb(169 199 193 / 6%);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.receiver__ring span {
+  width: 38%;
+  height: 38%;
+  border: 1px solid #8fb2ab;
+  border-radius: 50%;
+  transition: background-color 0.3s ease;
+}
+
+.receiver.is-lit .receiver__ring {
+  border-color: var(--receiver);
+  box-shadow:
+    0 0 26px rgb(184 236 138 / 55%),
+    inset 0 0 14px rgb(184 236 138 / 35%);
+  animation: receiver-charge 0.6s ease-out;
+}
+
+.receiver.is-lit .receiver__ring span {
+  border-color: var(--receiver);
+  background: #e9ffd9;
+  box-shadow: 0 0 12px #fff;
+}
+
+@keyframes receiver-charge {
+  40% {
+    transform: scale(1.18);
+  }
+}
+
+/* ========== WALL ========== */
+.wall {
+  display: grid;
+  place-items: center;
+}
+
+.wall span {
+  width: 76%;
+  height: 76%;
+  border: 1px solid #455057;
+  border-radius: 5px;
+  background: repeating-linear-gradient(135deg, #3a444b 0 2px, #2c353b 2px 6px);
+  box-shadow: 0 3px 5px rgb(0 0 0 / 35%);
+}
+
+/* ========== MIRRORS ========== */
+.mirror {
+  z-index: 3;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.mirror:hover:not(:disabled) {
+  background: radial-gradient(circle, rgb(255 122 92 / 14%), transparent 70%);
+}
+
+.mirror:disabled {
+  cursor: default;
+}
+
+.mirror:focus-visible {
+  outline: 2px solid var(--laser-core);
+  outline-offset: -4px;
+  border-radius: 6px;
+}
+
+.mirror__glass {
+  position: absolute;
+  top: calc(50% - 3px);
+  left: 13%;
+  width: 74%;
+  height: 6px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #eef8f8, #8eabaf);
+  box-shadow:
+    0 0 0 3px #11202a,
+    0 0 14px rgb(201 224 226 / 18%);
+  transform: rotate(-45deg);
+  transition: transform 0.28s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.mirror.is-backslash .mirror__glass {
+  transform: rotate(45deg);
+}
+
+.mirror__pivot {
+  position: absolute;
+  top: calc(50% - 3px);
+  left: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f9e3cf;
+  box-shadow: 0 0 0 2px #273135;
+}
+
+.mirror--fixed {
+  cursor: default;
+}
+
+.mirror--fixed .mirror__glass {
+  background: linear-gradient(180deg, #ffe3a6, #c99540);
+  box-shadow:
+    0 0 0 3px #3b3121,
+    0 0 14px rgb(244 197 111 / 22%);
+}
+
+.mirror--fixed .mirror__pivot {
+  border-radius: 1px;
+  background: #201b13;
+  box-shadow: 0 0 0 2px var(--gold);
+}
+
+.mirror--splitter .mirror__glass {
+  height: 5px;
+  background: linear-gradient(
+    90deg,
+    rgb(127 216 240 / 85%) 0 20%,
+    rgb(127 216 240 / 35%) 20% 40%,
+    rgb(127 216 240 / 85%) 40% 60%,
+    rgb(127 216 240 / 35%) 60% 80%,
+    rgb(127 216 240 / 85%) 80%
+  );
+  box-shadow:
+    0 0 0 3px #0f2530,
+    0 0 16px rgb(127 216 240 / 35%);
+}
+
+.mirror--splitter .mirror__pivot {
+  background: var(--splitter);
+}
+
+/* The mirror the third hint points to */
+.mirror.is-hinted::before {
+  content: "";
+  position: absolute;
+  inset: 6%;
+  border: 2px dashed var(--gold);
+  border-radius: 8px;
+  animation: hint-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes hint-pulse {
+  50% {
+    opacity: 0.35;
+    transform: scale(0.94);
+  }
+}
+
+/* ========== BEAM ========== */
+.beam-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.beam-glow,
+.beam-core {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: beam-draw var(--duration, 0.6s) linear var(--delay, 0s) forwards;
+}
+
+.beam-glow {
+  stroke: var(--laser);
+  stroke-width: 14;
+  opacity: 0.32;
+  filter: blur(6px);
+}
+
+.beam-core {
+  stroke: var(--laser-core);
+  stroke-width: 3.5;
+  filter: drop-shadow(0 0 5px var(--laser));
+}
+
+@keyframes beam-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* A flash where the beam turns, splits, or stops */
+.spark {
+  fill: var(--laser-core);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spark 0.5s ease-out var(--delay, 0s) forwards;
+}
+
+.spark--stop {
+  fill: var(--danger);
+}
+
+@keyframes spark {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+
+  30% {
+    opacity: 0.95;
+    transform: scale(1.4);
+  }
+
+  100% {
+    opacity: 0.35;
+    transform: scale(0.7);
+  }
+}
+
+/* The whole board breathes once when the chamber is solved */
+.board.is-solved {
+  animation: board-solved 0.9s ease-out;
+}
+
+@keyframes board-solved {
+  30% {
+    box-shadow:
+      0 0 0 2px var(--receiver),
+      0 0 50px rgb(184 236 138 / 35%);
+  }
+}
+
+/* ========== LEGEND ========== */
+.instrument__legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 18px;
+  padding-top: 14px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.instrument__legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.legend-beam,
+.legend-mirror,
+.legend-fixed,
+.legend-splitter,
+.legend-receiver {
+  display: inline-block;
+  flex: none;
+}
+
+.legend-beam {
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--laser);
+  box-shadow: 0 0 6px var(--laser);
+}
+
+.legend-mirror,
+.legend-fixed,
+.legend-splitter {
+  width: 14px;
+  height: 4px;
+  border-radius: 2px;
+  transform: rotate(-45deg);
+}
+
+.legend-mirror {
+  background: var(--silver);
+}
+
+.legend-fixed {
+  background: var(--gold);
+}
+
+.legend-splitter {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--splitter) 0 3px,
+    transparent 3px 5px
+  );
+}
+
+.legend-receiver {
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--receiver);
+  border-radius: 50%;
+}
+
+/* ========== RESULT CARD ========== */
+.result {
+  margin-top: 16px;
+  padding: 20px 22px;
+  border: 1px solid rgb(184 236 138 / 40%);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(180deg, rgb(184 236 138 / 8%), transparent 70%), #151a1d;
+  text-align: center;
+  animation: result-in 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+@keyframes result-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* The result takes the legend's place */
+.instrument:has(.result:not([hidden])) .instrument__legend {
+  display: none;
+}
+
+.result .eyebrow {
+  color: var(--receiver);
+}
+
+.result h3 {
+  margin-top: 4px;
+  font-size: 1.5rem;
+  letter-spacing: -0.01em;
+}
+
+.result__stars {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 12px 0 8px;
+  color: var(--gold);
+}
+
+.result__stars svg {
+  width: 34px;
+  height: 34px;
+  fill: currentColor;
+  filter: drop-shadow(0 0 10px rgb(244 197 111 / 45%));
+  animation: star-pop 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+
+.result__stars svg:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.result__stars svg:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.result__stars .is-empty {
+  fill: none;
+  color: var(--line-strong);
+  filter: none;
+}
+
+@keyframes star-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.2) rotate(-30deg);
+  }
+}
+
+.result__summary {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.result__summary strong {
+  color: var(--gold);
+}
+
+.result__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 860px) {
+  .instrument {
+    max-width: none;
+    padding: 12px;
+  }
+
+  .optics {
+    padding: 18px 0 0 16px;
+  }
+
+  .optics__columns {
+    left: 16px;
+  }
+
+  .optics__rows {
+    top: 18px;
+    width: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .instrument__legend {
+    gap: 6px 10px;
+    font-size: 0.625rem;
+    letter-spacing: 0.03em;
+  }
+
+  .result {
+    padding: 16px 14px;
+  }
+
+  .result__stars svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .result__actions .button {
+    flex: 1;
+  }
+}

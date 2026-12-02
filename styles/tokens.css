@@ -1,0 +1,39 @@
+/**
+ * Laser Lab: design tokens.
+ *
+ * The colors of a dark optics lab: a coral laser, silver and gold mirrors, cyan splitters, and a
+ * mint receiver that glows when it is lit.
+ */
+
+/* ========== COLORS ========== */
+:root {
+  color-scheme: dark;
+
+  --bg: #101315;
+  --bg-glow: #1d1a1a;
+  --surface: #171b1e;
+  --surface-raised: #1d2226;
+  --line: #2a3236;
+  --line-strong: #3a4449;
+  --text: #edf0ee;
+  --muted: #9aa4a3;
+  --subtle: #76807f;
+
+  --laser: #ff7a5c;
+  --laser-core: #ffe1cc;
+  --laser-soft: rgb(255 122 92 / 16%);
+  --silver: #c9e0e2;
+  --gold: #f4c56f;
+  --splitter: #7fd8f0;
+  --receiver: #b8ec8a;
+  --danger: #ff6b6b;
+
+  /* ========== TYPE ========== */
+  --font-ui: "Sora", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* ========== SHAPE ========== */
+  --radius: 14px;
+  --radius-small: 9px;
+  --shadow: 0 24px 60px rgb(0 0 0 / 45%);
+}

@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+  <!--
+    Laser Lab: a laser and mirror puzzle in twenty chambers (portfolio demo).
+    Sections: Header, Chambers, Bench (board and result), Console, Footer, How to play dialog,
+    Confirm dialog. The chamber list, the board, and the beam are drawn by scripts/main.js.
+  -->
+
+  <head>
+    <!-- Basic Meta -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Laser Lab is a laser and mirror puzzle: rotate mirrors and beam splitters to light every receiver across twenty chambers, with hints, stars, and full keyboard play."
+    />
+    <meta name="author" content="NM Dev · Nitzan Mizrachi" />
+    <meta name="theme-color" content="#101315" />
+    <meta name="color-scheme" content="dark" />
+
+    <title>Laser Lab | Bend Light. Find the Way.</title>
+
+    <link rel="icon" href="./assets/icons/favicon.ico" sizes="any" />
+    <link rel="icon" href="./assets/logos/logo.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://nitzanm23.github.io/laser-lab/" />
+
+    <!-- Home screen install (Android, iOS) -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
+
+    <!-- Social sharing preview (LinkedIn, Slack, WhatsApp, X); these require absolute URLs -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Laser Lab" />
+    <meta property="og:title" content="Laser Lab | Bend Light. Find the Way." />
+    <meta
+      property="og:description"
+      content="Laser Lab is a laser and mirror puzzle: rotate mirrors and beam splitters to light every receiver across twenty chambers, with hints, stars, and full keyboard play."
+    />
+    <meta property="og:url" content="https://nitzanm23.github.io/laser-lab/" />
+    <meta
+      property="og:image"
+      content="https://nitzanm23.github.io/laser-lab/assets/images/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Laser Lab: a laser beam split by mirrors and beam splitters into two lit receivers, on desktop and phone"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Self-hosted fonts (vendor/), preloaded to avoid a late swap -->
+    <link
+      rel="preload"
+      href="./vendor/fonts/sora-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./vendor/fonts/fonts.css" />
+
+    <!-- Project styles -->
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/layout.css" />
+    <link rel="stylesheet" href="./styles/board.css" />
+    <link rel="stylesheet" href="./styles/console.css" />
+    <link rel="stylesheet" href="./styles/dialogs.css" />
+
+    <!-- Project script (ES module, loaded after the page is parsed) -->
+    <script type="module" src="./scripts/main.js"></script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#bench">Skip to the puzzle</a>
+
+    <!-- ========== HEADER ========== -->
+    <header class="masthead">
+      <a class="brand" href="./">
+        <img src="./assets/logos/logo.svg" width="36" height="36" alt="" />
+        <span class="brand__name">Laser <span>Lab</span></span>
+      </a>
+      <p class="masthead__stars" aria-live="polite">
+        <svg aria-hidden="true">
+          <use href="./assets/icons/icons.svg#star" />
+        </svg>
+        <span data-total-stars>0 / 60</span>
+        <span class="visually-hidden">stars</span>
+      </p>
+      <div class="masthead__actions">
+        <button
+          class="chip"
+          type="button"
+          id="sound-button"
+          aria-pressed="false"
+        >
+          <svg aria-hidden="true">
+            <use href="./assets/icons/icons.svg#sound-off" />
+          </svg>
+          <span>Sound</span>
+        </button>
+        <button class="chip" type="button" id="help-button">
+          <svg aria-hidden="true">
+            <use href="./assets/icons/icons.svg#help" />
+          </svg>
+          <span>How to play</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="lab">
+      <h1 class="visually-hidden">Laser Lab</h1>
+
+      <!-- ========== CHAMBERS ========== -->
+      <nav class="chambers" aria-labelledby="chambers-title">
+        <div class="chambers__heading">
+          <h2 id="chambers-title">Test chambers</h2>
+          <span data-completion>0 / 20</span>
+        </div>
+        <div class="progress" aria-hidden="true">
+          <span data-progress></span>
+        </div>
+        <div class="chambers__list" data-chambers></div>
+      </nav>
+
+      <!-- ========== BENCH ========== -->
+      <section
+        class="bench"
+        id="bench"
+        tabindex="-1"
+        aria-labelledby="chamber-name"
+      >
+        <header class="bench__header">
+          <p class="eyebrow" data-chamber-code>Foundations · Chamber 01 / 20</p>
+          <h2 id="chamber-name" data-chamber-name>First light</h2>
+          <p class="bench__lesson" data-chamber-lesson>
+            Learn to read the light.
+          </p>
+        </header>
+
+        <div class="instrument">
+          <div class="instrument__bar">
+            <span><i aria-hidden="true"></i>Beam chamber</span>
+            <span class="instrument__state" data-board-state>Standby</span>
+          </div>
+          <div class="optics">
+            <div class="optics__columns" aria-hidden="true" data-columns></div>
+            <div class="optics__rows" aria-hidden="true" data-rows></div>
+            <div
+              class="board"
+              id="board"
+              role="group"
+              aria-label="Puzzle board. Tab to a mirror and press Enter or Space to rotate it. Arrow keys move between mirrors."
+            ></div>
+          </div>
+          <div class="instrument__legend" aria-hidden="true">
+            <span><i class="legend-beam"></i>Laser</span>
+            <span><i class="legend-mirror"></i>Mirror</span>
+            <span><i class="legend-fixed"></i>Fixed</span>
+            <span><i class="legend-splitter"></i>Splitter</span>
+            <span><i class="legend-receiver"></i>Receiver</span>
+          </div>
+
+          <!-- Shown over the board when a chamber is solved -->
+          <div class="result" data-result hidden>
+            <p class="eyebrow" data-result-eyebrow>Connection made</p>
+            <h3 data-result-title>Chamber solved</h3>
+            <div class="result__stars" data-result-stars></div>
+            <p class="result__summary" data-result-summary></p>
+            <div class="result__actions">
+              <button class="button button--primary" type="button" id="next">
+                <span data-next-label>Next chamber</span>
+                <svg aria-hidden="true">
+                  <use href="./assets/icons/icons.svg#arrow-right" />
+                </svg>
+              </button>
+              <button class="button" type="button" id="replay">Replay</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== CONSOLE ========== -->
+      <aside class="console" aria-label="Experiment controls">
+        <section class="briefing">
+          <p class="eyebrow">Objective</p>
+          <h3 data-objective>Light the receiver.</h3>
+          <ul class="briefing__pieces" data-pieces></ul>
+        </section>
+
+        <div class="score">
+          <div
+            class="score__stars"
+            data-stars
+            role="img"
+            aria-label="Best: 0 of 3 stars"
+          ></div>
+          <p class="score__target" data-target></p>
+          <dl class="score__stats">
+            <div>
+              <dt>Rotations</dt>
+              <dd data-moves>00</dd>
+            </div>
+            <div>
+              <dt>Target</dt>
+              <dd data-target-moves>00</dd>
+            </div>
+            <div>
+              <dt>Best</dt>
+              <dd data-best>-</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="controls">
+          <button class="button button--fire" type="button" id="fire">
+            <svg aria-hidden="true">
+              <use href="./assets/icons/icons.svg#zap" />
+            </svg>
+            Fire laser
+            <kbd aria-hidden="true">F</kbd>
+          </button>
+          <div class="controls__row">
+            <button class="button" type="button" id="undo" disabled>
+              <svg aria-hidden="true">
+                <use href="./assets/icons/icons.svg#undo" />
+              </svg>
+              Undo
+              <kbd aria-hidden="true">U</kbd>
+            </button>
+            <button class="button" type="button" id="restart">
+              <svg aria-hidden="true">
+                <use href="./assets/icons/icons.svg#restart" />
+              </svg>
+              Restart
+              <kbd aria-hidden="true">R</kbd>
+            </button>
+          </div>
+        </div>
+
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+
+        <details class="hint" id="hint">
+          <summary>
+            <svg aria-hidden="true">
+              <use href="./assets/icons/icons.svg#hint" />
+            </svg>
+            Need a nudge?
+          </summary>
+          <p data-hint-text aria-live="polite">
+            Three hints, from a gentle clue to the exact mirror. Hints never
+            cost stars.
+          </p>
+          <button class="button button--small" type="button" id="hint-button">
+            Show hint 1 of 3
+          </button>
+        </details>
+
+        <p class="console__note" data-storage-note>
+          Progress is saved in this browser.
+        </p>
+      </aside>
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+      <p>Browser game · Portfolio demonstration</p>
+      <p>
+        &copy; <span data-year>2026</span> Laser Lab. Built by
+        <a
+          class="footer__credit"
+          href="https://nm-dev.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          ><svg aria-hidden="true">
+            <use href="./assets/icons/icons.svg#code" /></svg
+          >&nbsp;NM Dev.</a
+        >
+      </p>
+    </footer>
+
+    <!-- ========== HOW TO PLAY DIALOG ========== -->
+    <dialog class="dialog" id="help" aria-labelledby="help-title">
+      <div class="dialog__header">
+        <p class="eyebrow">Field guide</p>
+        <button class="icon-button" type="button" data-close aria-label="Close">
+          <svg aria-hidden="true">
+            <use href="./assets/icons/icons.svg#close" />
+          </svg>
+        </button>
+      </div>
+      <h2 id="help-title">Bend light. Find the way.</h2>
+      <p>
+        Guide the laser from the emitter to every round receiver. Mirrors turn
+        the beam at a right angle and walls stop it.
+      </p>
+      <ul class="guide">
+        <li>
+          <i class="legend-mirror"></i><strong>Silver mirrors</strong> rotate
+          between / and \.
+        </li>
+        <li>
+          <i class="legend-fixed"></i><strong>Gold mirrors</strong> are fixed in
+          place.
+        </li>
+        <li>
+          <i class="legend-splitter"></i><strong>Beam splitters</strong> let the
+          beam through and reflect a copy, so one laser can light two receivers.
+        </li>
+      </ul>
+      <ol>
+        <li>
+          <strong>Rotate</strong> the mirrors you need. Some are distractions.
+        </li>
+        <li>
+          <strong>Fire</strong> the laser to test your path. Missed? Adjust and
+          fire again.
+        </li>
+        <li>
+          <strong>Connect</strong> every receiver to open the next chamber.
+        </li>
+      </ol>
+      <p>
+        Three stars for the fewest rotations, two for up to two more, one for
+        any other win. Undo gives the rotation back, and hints never cost stars.
+      </p>
+      <dl class="shortcuts">
+        <div>
+          <dt><kbd>Enter</kbd> / <kbd>Space</kbd></dt>
+          <dd>Rotate the focused mirror</dd>
+        </div>
+        <div>
+          <dt><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></dt>
+          <dd>Move between mirrors</dd>
+        </div>
+        <div>
+          <dt><kbd>F</kbd></dt>
+          <dd>Fire the laser</dd>
+        </div>
+        <div>
+          <dt><kbd>U</kbd> / <kbd>R</kbd></dt>
+          <dd>Undo / restart</dd>
+        </div>
+        <div>
+          <dt><kbd>H</kbd></dt>
+          <dd>Next hint</dd>
+        </div>
+        <div>
+          <dt><kbd>N</kbd></dt>
+          <dd>Next chamber, after a win</dd>
+        </div>
+      </dl>
+      <button class="button button--primary" type="button" data-close>
+        Start experimenting
+      </button>
+    </dialog>
+
+    <!-- ========== CONFIRM DIALOG ========== -->
+    <dialog
+      class="dialog dialog--small"
+      id="confirm"
+      aria-labelledby="confirm-title"
+    >
+      <h2 id="confirm-title" data-confirm-title>Start over?</h2>
+      <p data-confirm-text></p>
+      <div class="dialog__actions">
+        <button class="button" type="button" value="cancel" data-confirm-cancel>
+          Keep playing
+        </button>
+        <button
+          class="button button--primary"
+          type="button"
+          value="confirm"
+          data-confirm-ok
+        >
+          Start over
+        </button>
+      </div>
+    </dialog>
+
+    <noscript>
+      <p class="no-js">
+        Laser Lab needs JavaScript. The game runs entirely in your browser.
+      </p>
+    </noscript>
+  </body>
+</html>
