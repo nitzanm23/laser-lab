@@ -2,7 +2,7 @@
 
 <div align="center">
 
-  <img src="./assets/logos/logo.svg" alt="Laser Lab logo" width="120" />
+  <img src="./assets/logos/mark.svg" alt="Laser Lab logo" width="120" />
 
   <h1>🔦 Laser Lab</h1>
 
